@@ -204,6 +204,8 @@ AppID 在 [微信公众平台](https://mp.weixin.qq.com/) → 开发 → 开发�
 
 导入后按顺序确认：
 
+> ⚠️ **先看一眼**：`miniprogram/utils/cloud.js` 的 `publishableKey` 是打码占位，未填真实值前**登录一定失败**。想先看界面可以跳过登录相关两项，或先按[云服务配置](#云服务配置)填上自己的 key。
+
 - [ ] 首页能正常渲染，未登录时会跳到登录页（这是设计行为）。
 - [ ] 登录页能选择「微信一键登录」或切到「邮箱验证码」。
 - [ ] 登录成功后进入首页，点「开始定制」能填写信息并生成计划。
@@ -368,7 +370,40 @@ console.log('部位数:', new Set(list.map(i => i.bodyPart)).size)
 <details>
 <summary><b>登录一直失败 / 提示网络错误</b></summary>
 
-先确认 `miniprogram/utils/cloud.js` 的 `endpoint` 和 `publishableKey` 是否为你自己环境的。若用了原作者的 key，会因 AppID 不匹配而失败。排查时可以在控制台看 `workbuddy-cloud-diagnostics.js` 打出的请求日志。
+仓库里的 `publishableKey` 是打码占位（`wbpk_****`），**开箱必然登录失败**，这是脱敏的结果，不是 bug。
+
+本地要跑通登录，把 `miniprogram/utils/cloud.js` 里的 `publishableKey` 换成你自己环境的真实值即可。为避免误提交，二选一：
+
+```bash
+# 方案一：把该文件标记为「假设未变更」，git status 不再提示修改
+git update-index --skip-worktree miniprogram/utils/cloud.js
+
+# 之后要正常提交这个文件时，先恢复跟踪
+git update-index --no-skip-worktree miniprogram/utils/cloud.js
+```
+
+```bash
+# 方案二：提交前用 pre-commit 钩子拦住含真实 key 的提交
+# .git/hooks/pre-commit（去掉 .sample 后缀并 chmod +x）
+if git diff --cached --name-only | xargs grep -lE "wbpk_[A-Za-z0-9]{20,}" 2>/dev/null; then
+  echo "检测到疑似真实 publishableKey，提交已中止"
+  exit 1
+fi
+```
+
+排查网络问题时，可以在控制台看 `workbuddy-cloud-diagnostics.js` 打出的请求日志。
+</details>
+
+<details>
+<summary><b>我把 AppID / key 填回去了，怎么确认不会误提交</b></summary>
+
+提交前跑一次全量扫描，确认没有真实标识进入暂存区：
+
+```bash
+git diff --cached | grep -nE "wbpk_[A-Za-z0-9]{20,}|wbapp_[A-Za-z0-9]{10,}"
+```
+
+有输出就说明有真实值被暂存了，用 `git restore --staged <文件>` 撤回。另外注意 `project.config.json` 的 `appid` 若改成了真实微信 AppID，也建议通过 `project.private.config.json`（已在 `.gitignore` 中）来保存，而不是改主配置文件。
 </details>
 
 <details>
