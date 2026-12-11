@@ -17,7 +17,7 @@
 - [功能特性](#功能特性)
 - [技术栈](#技术栈)
 - [目录结构](#目录结构)
-- [快速开始](#快速开始)
+- [安装与首次运行](#安装与首次运行)
 - [云服务配置](#云服务配置)
 - [动作库数据说明](#动作库数据说明)
 - [包体积与发布](#包体积与发布)
@@ -139,79 +139,57 @@ fitplan-miniprogram/
 
 ---
 
-## 快速开始
+## 安装与首次运行
 
 ### 前置要求
 
 | 依赖 | 版本建议 | 用途 |
 | --- | --- | --- |
 | [微信开发者工具](https://developers.weixin.qq.com/miniprogram/dev/devtools/download.html) | 最新稳定版 | 编译、预览、上传 |
-| Node.js | 18 LTS / 20 LTS / 22 | 安装云 SDK 依赖 |
-| npm | 9+ | 依赖安装 |
+| Node.js | 受支持的 LTS 版本 | 本地重建云 SDK 时使用 |
+| npm | 9+ | 本地重建云 SDK 时使用 |
 | Git | 2.30+ | 克隆仓库 |
 
 小程序本身是原生工程，**不需要安装 Vue/uni-app 相关工具链**。
 
-### 1. 克隆仓库
+### 1. 下载当前版本
 
 ```bash
-git clone <你的仓库地址> fitplan-miniprogram
+git clone https://github.com/linxi2026/Claw.git fitplan-miniprogram
 cd fitplan-miniprogram
 ```
 
-> 若本机 git 走了一个不可用的代理导致 `clone`/`push` 卡住，可临时绕过：
-> ```bash
-> git -c http.proxy= -c https.proxy= clone <仓库地址>
-> ```
+也可以在 GitHub 选择 `main` 分支，通过「Code → Download ZIP」下载。解压后找到包含 `project.config.json` 的目录。
 
-### 2. 安装依赖
+**如果手上是历史清理前的版本**，先备份自己的配置和未提交改动，再把当前 `main` 克隆或解压到一个新目录。旧克隆含有清理前的提交，直接合并会把它们带回历史。GitHub 上的旧提交链接和扫描记录可能仍可见，安装以当前 `main` 为准。
 
-```bash
-cd miniprogram
-npm install
-```
+### 2. 用微信开发者工具导入
 
-依赖只有一个：`@tencent-ai/workbuddy-cloud-sdk`（云服务 Auth / Database 客户端）。
+1. 打开微信开发者工具，选择「导入项目」。目录选包含 `project.config.json` 的项目根目录。
+2. 只预览界面时，可以使用仓库中的 `touristappid` 占位值。要测试微信登录、真机功能和发布，请在导入时填写你自己小程序的 AppID。可在「开发 → 开发管理 → 开发设置」查看。 [微信公众平台](https://mp.weixin.qq.com/)
+3. 点击「编译」。仓库已包含构建好的 npm 依赖，正常预览可直接使用。首次打开停在登录页时，先完成下一节的云服务配置，再继续测试业务页面。
 
-### 3. 构建 npm（可选）
+### 3. 配置登录并验证
 
-仓库已提交 `miniprogram_npm/`，正常情况下可以跳过。若要重新构建：
+要测试登录和云同步，在本地的 `miniprogram/utils/cloud.js` 中填写自己的 WorkBuddy 服务地址和同一环境的 `publishableKey`。仓库中的 `wbpk_****` 是星号占位。微信一键登录还需要开发者工具中实际运行的小程序 AppID 与该云服务绑定一致。 [云服务配置](#云服务配置)
 
-- 方式一（推荐）：微信开发者工具 → 菜单「工具」→「构建 npm」。
-- 方式二：在仓库根执行 `node tools/build_preview.js`（本地预览构建脚本，输出的仍是静态预览目录，正式依赖请用方式一）。
-
-### 4. 用微信开发者工具导入
-
-1. 打开微信开发者工具 → 导入项目。
-2. 目录选择本仓库根目录 `fitplan-miniprogram/`（**不要**选 `miniprogram/` 子目录，`project.config.json` 已通过 `miniprogramRoot: "miniprogram/"` 指向它）。
-3. AppID 填你自己的，或直接选「测试号」先跑通界面。
-4. 点击编译即可预览。
-
-### 5. 替换 AppID
-
-`project.config.json` 中的 `appid` 目前是占位值，正式使用前改成你自己的：
-
-```json
-{
-  "appid": "wxXXXXXXXXXXXXXXXX",
-  "projectname": "fitplan-miniprogram"
-}
-```
-
-AppID 在 [微信公众平台](https://mp.weixin.qq.com/) → 开发 → 开发管理 → 开发设置 中查看。
-
-### 6. 首次运行检查清单
-
-导入后按顺序确认：
-
-> ⚠️ **先看一眼**：`miniprogram/utils/cloud.js` 的 `publishableKey` 是打码占位，未填真实值前**登录一定失败**。想先看界面可以跳过登录相关两项，或先按[云服务配置](#云服务配置)填上自己的 key。
-
-- [ ] 首页能正常渲染，未登录时会跳到登录页（这是设计行为）。
+- [ ] 编译后，无登录会话时能看到登录页。
 - [ ] 登录页能选择「微信一键登录」或切到「邮箱验证码」。
 - [ ] 登录成功后进入首页，点「开始定制」能填写信息并生成计划。
 - [ ] 动作库页能搜到「深蹲」「卧推」「拉伸」，部位筛选可用。
 - [ ] 训练页能勾选动作完成状态、看到进度百分比和训练后拉伸。
 - [ ] 打卡页点选日期后连续天数、累计次数会刷新。
+
+### 4. 按需重建 npm
+
+只有缺少依赖产物、更新 SDK，或自行接入 WorkBuddy 小程序跳转授权时，才需要在项目根目录执行以下命令。
+
+```bash
+cd miniprogram
+npm ci
+```
+
+然后在微信开发者工具选择「工具 → 构建 npm」。这会在本地生成官方 SDK 产物，其中可能包含官方跳转 AppID。保留该构建产物用于本地测试，提交公开仓库时继续使用仓库中的脱敏版本。
 
 ---
 
@@ -235,7 +213,7 @@ const cloud = createMiniProgramWorkBuddyCloud({
 
 ### 脱敏说明
 
-本仓库对以下标识做了打码，`git grep` 查不到原值：
+GitHub `main` 上的公开源码使用下列占位值。
 
 | 位置 | 处理方式 |
 | --- | --- |
@@ -244,7 +222,7 @@ const cloud = createMiniProgramWorkBuddyCloud({
 | `project.config.json` 的 `appid` | 使用微信官方占位值 `touristappid` |
 | WorkBuddy npm 构建产物中用于跳转的腾讯微信 AppID | 使用 `********` 占位 |
 
-当前登录页使用 `wx.login` 或邮箱验证码。仓库内的 SDK 构建产物会拦住单独的 WorkBuddy 小程序跳转授权。需要该授权能力时，可以在本地重新构建 npm，使用官方 SDK 产物。
+当前登录页使用 `wx.login` 或邮箱验证码。SDK 中的 `********` 是另一条授权流程的目标 AppID，用于跳转到 WorkBuddy 小程序，仓库里的脱敏构建会拦住这个跳转。需要接入这条流程时，在本地使用重新构建的官方 SDK 产物。 [按需重建 npm](#4-按需重建-npm)
 
 ### 数据表结构
 
@@ -370,46 +348,25 @@ console.log('部位数:', new Set(list.map(i => i.bodyPart)).size)
 <details>
 <summary><b>登录一直失败 / 提示网络错误</b></summary>
 
-仓库里的 `publishableKey` 是打码占位（`wbpk_****`），**开箱必然登录失败**，这是脱敏的结果，不是 bug。
-
-本地要跑通登录，把 `miniprogram/utils/cloud.js` 里的 `publishableKey` 换成你自己环境的真实值即可。为避免误提交，二选一：
-
-```bash
-# 方案一：把该文件标记为「假设未变更」，git status 不再提示修改
-git update-index --skip-worktree miniprogram/utils/cloud.js
-
-# 之后要正常提交这个文件时，先恢复跟踪
-git update-index --no-skip-worktree miniprogram/utils/cloud.js
-```
-
-```bash
-# 方案二：提交前用 pre-commit 钩子拦住含真实 key 的提交
-# .git/hooks/pre-commit（去掉 .sample 后缀并 chmod +x）
-if git diff --cached --name-only | xargs grep -lE "wbpk_[A-Za-z0-9]{20,}" 2>/dev/null; then
-  echo "检测到疑似真实 publishableKey，提交已中止"
-  exit 1
-fi
-```
-
-排查网络问题时，可以在控制台看 `workbuddy-cloud-diagnostics.js` 打出的请求日志。
+先检查 `miniprogram/utils/cloud.js`，确认服务地址和公钥来自同一个 WorkBuddy 云环境。微信一键登录还要检查小程序 AppID 的环境绑定及 request 合法域名。排查请求错误时，可以查看开发者工具控制台的 `workbuddy-cloud-diagnostics.js` 日志。
 </details>
 
 <details>
 <summary><b>我把 AppID / key 填回去了，怎么确认不会误提交</b></summary>
 
-提交前跑一次全量扫描，确认没有真实标识进入暂存区：
+提交前扫描 Git 暂存区。以下命令只列出可能含真实标识的文件名。
 
 ```bash
-git diff --cached | grep -nE "wbpk_[A-Za-z0-9]{20,}|wbapp_[A-Za-z0-9]{10,}"
+git grep --cached -l -I -E 'wx[[:xdigit:]]{16}|wb(pk|sk)_[A-Za-z0-9_-]{12,}|wbapp_[A-Za-z0-9]{10,}' --
 ```
 
-有输出就说明有真实值被暂存了，用 `git restore --staged <文件>` 撤回。另外注意 `project.config.json` 的 `appid` 若改成了真实微信 AppID，也建议通过 `project.private.config.json`（已在 `.gitignore` 中）来保存，而不是改主配置文件。
+如果列出了自己填写的 `project.config.json`、`miniprogram/utils/cloud.js` 或重新构建的 SDK 文件，可以用 `git restore --staged <文件>` 从暂存区移除这次修改。公开提交应保留原来的占位值。
 </details>
 
 <details>
 <summary><b>控制台报 <code>module "xxx" is not defined</code> / 找不到 npm 包</b></summary>
 
-`miniprogram_npm/` 缺失或与 `node_modules` 不同步。执行 `cd miniprogram && npm install`，然后在开发者工具里「工具 → 构建 npm」。注意 `project.config.json` 的 `setting.nodeModules` 为 `false`，说明依赖走的是预构建产物而不是运行时 npm。
+`miniprogram_npm/` 缺失或与 `node_modules` 不同步时，按教程重建本地依赖。当前项目通过预构建的 npm 产物加载依赖。 [按需重建 npm](#4-按需重建-npm)
 </details>
 
 <details>
