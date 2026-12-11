@@ -240,11 +240,10 @@ const cloud = createMiniProgramWorkBuddyCloud({
 | 位置 | 处理方式 |
 | --- | --- |
 | `miniprogram/utils/cloud.js` 的 `publishableKey` | 替换为 `wbpk_***...***` 占位 |
-| `命名方案.md` 中记录的 appId | 替换为 `wbapp_***...***` 占位 |
 | `miniprogram/.wbapp_<appId>.privacy.json` | 文件名本身含 appId，已加入 `.gitignore` 不纳入版本库（文件保留在本地，平台仍能识别） |
 | `project.config.json` 的 `appid` | 使用微信官方占位值 `touristappid` |
 
-> 若你 fork 后要发布自己的版本，只需替换上述 4 处；业务代码里没有任何硬编码的 AppID、secret 或 access token。
+> 若你 fork 后要发布自己的版本，只需处理上述 3 处；业务代码里没有任何硬编码的 AppID、secret 或 access token。
 
 ### 数据表结构
 
