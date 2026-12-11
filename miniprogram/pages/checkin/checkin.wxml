@@ -1,0 +1,47 @@
+<view class="page">
+  <view class="stats-row">
+    <view class="stat-box">
+      <view class="stat-num">{{streak}}</view>
+      <view class="muted">连续打卡</view>
+    </view>
+    <view class="stat-box">
+      <view class="stat-num">{{longest}}</view>
+      <view class="muted">最长连续</view>
+    </view>
+    <view class="stat-box">
+      <view class="stat-num">{{total}}</view>
+      <view class="muted">累计次数</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="between">
+      <view class="month-btn" data-step="-1" bindtap="onMonth">上月</view>
+      <view class="title">{{year}} 年 {{month}} 月</view>
+      <view class="month-btn" data-step="1" bindtap="onMonth">下月</view>
+    </view>
+    <view class="week-head">
+      <view wx:for="{{weekHead}}" wx:key="*this">{{item}}</view>
+    </view>
+    <view class="calendar">
+      <view class="cell blank" wx:for="{{blanks}}" wx:key="*this"></view>
+      <view class="cell {{item.done ? 'done' : ''}} {{item.today ? 'today' : ''}}" wx:for="{{cells}}" wx:key="date">
+        <view class="day-num">{{item.day}}</view>
+        <view class="dot" wx:if="{{item.done}}"></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">历史记录</view>
+    <view class="record" wx:for="{{records}}" wx:key="date" data-date="{{item.date}}" bindtap="onDelete">
+      <view class="between">
+        <view class="record-date">{{item.date}}</view>
+        <view class="tag">{{item.exercisesDone}}/{{item.exercisesTotal}} 动作</view>
+      </view>
+      <view class="subtitle">{{item.planName}}</view>
+      <view class="record-note" wx:if="{{item.note}}">{{item.note}}</view>
+    </view>
+    <view class="empty-inline" wx:if="{{!records.length}}">还没有打卡记录</view>
+  </view>
+</view>

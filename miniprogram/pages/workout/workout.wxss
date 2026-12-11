@@ -1,0 +1,112 @@
+.hero { padding: 8rpx 4rpx 28rpx; }
+
+.rest-tip {
+  margin-top: 16rpx;
+  padding: 14rpx 18rpx;
+  border-radius: 12rpx;
+  background: #fff5e6;
+  color: #a36a12;
+  font-size: 24rpx;
+  line-height: 1.5;
+}
+
+.progress-bar {
+  height: 12rpx;
+  background: #e8eeeb;
+  border-radius: 999rpx;
+  margin-top: 20rpx;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--green);
+  border-radius: 999rpx;
+  transition: width 0.2s;
+}
+
+.workout-item.is-done {
+  background: #f2faf6;
+  border: 2rpx solid #cfe9dc;
+}
+
+.check-box {
+  width: 44rpx;
+  height: 44rpx;
+  line-height: 44rpx;
+  text-align: center;
+  border-radius: 10rpx;
+  border: 2rpx solid #cbd6d1;
+  color: #fff;
+  margin-right: 18rpx;
+  font-size: 24rpx;
+}
+
+.check-box.checked {
+  background: var(--green);
+  border-color: var(--green);
+}
+
+.exercise-name {
+  font-size: 28rpx;
+  margin-bottom: 6rpx;
+}
+
+.step-text {
+  margin-top: 16rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid var(--line);
+  font-size: 24rpx;
+  color: #71807a;
+  line-height: 1.6;
+}
+
+.field-label {
+  font-size: 26rpx;
+  color: #52605a;
+  margin-bottom: 14rpx;
+}
+
+.note {
+  width: 100%;
+  min-height: 120rpx;
+  background: #f7f9f8;
+  border-radius: 12rpx;
+  padding: 18rpx 20rpx;
+  box-sizing: border-box;
+  font-size: 26rpx;
+}
+
+/* 训练后拉伸环节 */
+.stretch-card {
+  border-left: 6rpx solid var(--green);
+}
+
+.stretch-title {
+  font-size: 29rpx;
+  font-weight: 600;
+  color: var(--green);
+  margin-bottom: 6rpx;
+}
+
+.stretch-item {
+  margin-top: 20rpx;
+  padding: 20rpx;
+  border-radius: 16rpx;
+  background: #fafcfb;
+  border: 1rpx solid var(--line);
+}
+
+.stretch-item.is-done {
+  background: #f2faf6;
+  border-color: #cfe9dc;
+}
+
+.stretch-item.is-done .exercise-name {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.stretch-info {
+  flex: 1;
+}

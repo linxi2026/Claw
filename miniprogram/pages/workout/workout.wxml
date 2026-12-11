@@ -1,0 +1,64 @@
+<view class="page" wx:if="{{items.length}}">
+  <view class="hero">
+    <view class="title">今日训练 · {{dayName}}</view>
+    <view class="subtitle">{{planName}} · 已完成 {{doneCount}}/{{items.length}} 个动作</view>
+    <view class="rest-tip" wx:if="{{restDayTip}}">今天是休息日，以下展示计划中的训练内容，可提前练习</view>
+    <view class="progress-bar"><view class="progress-fill" style="width: {{percent}}%"></view></view>
+  </view>
+
+  <view class="card workout-item {{item.done ? 'is-done' : ''}}" wx:for="{{items}}" wx:key="index" data-index="{{index}}" bindtap="toggleItem">
+    <view class="between">
+      <view class="row">
+        <view class="check-box {{item.done ? 'checked' : ''}}">{{item.done ? '✓' : ''}}</view>
+        <view>
+          <view class="exercise-name">{{item.name}}</view>
+          <view class="muted">{{item.equipment}} · {{item.sets}} 组 × {{item.reps}} 次</view>
+        </view>
+      </view>
+      <view class="tag tag-ghost">休息 {{item.restSeconds}}s</view>
+    </view>
+    <view class="step-text" wx:if="{{item.instructions}}">{{item.instructions}}</view>
+  </view>
+
+  <!-- 训练后拉伸：力量动作做完再走这一步，勾选只做记录，不强制 -->
+  <view class="card stretch-card" wx:if="{{stretches.length}}">
+    <view class="between">
+      <view>
+        <view class="stretch-title">训练后拉伸</view>
+        <view class="muted">放松当次练到的部位 · 共约 {{stretchTotalMinutes}} 分钟</view>
+      </view>
+      <view class="tag tag-ghost">{{stretchesDone}}/{{stretches.length}}</view>
+    </view>
+
+    <view class="stretch-item {{item.done ? 'is-done' : ''}}" wx:for="{{stretches}}" wx:key="index" data-index="{{index}}" bindtap="toggleStretch">
+      <view class="row">
+        <view class="check-box {{item.done ? 'checked' : ''}}">{{item.done ? '✓' : ''}}</view>
+        <view class="stretch-info">
+          <view class="exercise-name">{{item.name}}</view>
+          <view class="muted">保持 {{item.seconds}} 秒 · 每侧一次，不要弹震</view>
+        </view>
+      </view>
+      <view class="step-text" wx:if="{{item.instructions}}">{{item.instructions}}</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="field-label">训练备注（可选）</view>
+    <textarea class="note" placeholder="今天的训练感受、重量、状态…" value="{{note}}" bindinput="onNote" maxlength="200" auto-height />
+  </view>
+
+  <button class="btn" bindtap="onFinish">完成训练并打卡</button>
+</view>
+
+<view class="card empty" wx:if="{{noPlan}}">
+  <view class="empty-title">当前没有训练计划</view>
+  <view class="subtitle">先填写个人信息生成一份计划，再来开始训练</view>
+  <button class="btn mt" bindtap="goOnboarding">去定制计划</button>
+  <button class="btn-ghost mt" bindtap="goBack">返回</button>
+</view>
+
+<view class="card empty" wx:elif="{{!items.length}}">
+  <view class="empty-title">计划里没有训练安排</view>
+  <view class="subtitle">这份计划可能还没有生成动作，重新定制一次即可</view>
+  <button class="btn mt" bindtap="goOnboarding">重新定制</button>
+</view>

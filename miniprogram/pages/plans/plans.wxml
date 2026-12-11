@@ -1,0 +1,27 @@
+<view class="page">
+  <view class="between top-row">
+    <view class="title">我的训练计划</view>
+    <button class="mini-btn" bindtap="goOnboarding">+ 新建</button>
+  </view>
+
+  <view wx:for="{{plans}}" wx:key="id" class="card plan-item" data-id="{{item.id}}" bindtap="goDetail">
+    <view class="between">
+      <view class="plan-name">{{item.name}}</view>
+      <view wx:if="{{item.active}}" class="tag">使用中</view>
+    </view>
+    <view class="subtitle">创建于 {{item.createdAt}} · 每周 {{item.dayCount}} 练 · {{item.duration}} 分钟</view>
+    <view class="day-tags">
+      <view class="tag tag-ghost" wx:for="{{item.dayNames}}" wx:for-item="day" wx:key="*this">{{day}}</view>
+    </view>
+    <view class="actions">
+      <button wx:if="{{!item.active}}" class="action-btn" data-id="{{item.id}}" catchtap="onActivate">设为使用</button>
+      <button class="action-btn danger" data-id="{{item.id}}" catchtap="onDelete">删除</button>
+    </view>
+  </view>
+
+  <view class="card empty" wx:if="{{!plans.length}}">
+    <view class="empty-title">暂无计划</view>
+    <view class="subtitle">定制一份属于你的周训练计划</view>
+    <button class="btn mt" bindtap="goOnboarding">去定制</button>
+  </view>
+</view>

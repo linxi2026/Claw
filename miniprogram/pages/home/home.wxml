@@ -1,0 +1,71 @@
+<view class="page">
+  <view class="hero">
+    <view class="title">{{greeting}}</view>
+    <view class="subtitle">{{todayText}} · 已连续打卡 {{streak}} 天</view>
+  </view>
+
+  <block wx:if="{{plan}}">
+    <view class="card plan-card">
+      <view class="between">
+        <view>
+          <view class="plan-name">{{plan.name}}</view>
+          <view class="subtitle">每周 {{plan.dayNames.length}} 练 · 单次 {{plan.duration}} 分钟 · BMI {{plan.bmi || '--'}}</view>
+        </view>
+        <view class="tag">使用中</view>
+      </view>
+      <view class="week-strip">
+        <view class="week-day {{item.done ? 'done' : ''}}" wx:for="{{weekDays}}" wx:key="date">
+          <view class="week-label">{{item.label}}</view>
+          <view class="week-dot">{{item.done ? '✓' : '·'}}</view>
+          <view class="week-date">{{item.day}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="card" wx:if="{{isTrainingDay}}">
+      <view class="between">
+        <view class="section-title">今日训练 · {{todayName}}</view>
+        <view class="muted">{{todayItems.length}} 个动作</view>
+      </view>
+      <view class="exercise-row" wx:for="{{todayItems}}" wx:key="index">
+        <view class="index-num">{{index + 1}}</view>
+        <view class="exercise-info">
+          <view class="exercise-name">{{item.name}}</view>
+          <view class="muted">{{item.sets}} 组 × {{item.reps}} 次 · 休息 {{item.restSeconds}} 秒</view>
+        </view>
+      </view>
+      <view class="stretch-hint" wx:if="{{todayStretchCount}}">
+        <view class="stretch-hint-title">训练后拉伸</view>
+        <view class="muted">{{todayStretchCount}} 个放松动作 · 约 {{todayStretchMinutes}} 分钟，做完力量动作再练</view>
+      </view>
+      <button class="btn mt" bindtap="goWorkout">开始今日训练</button>
+    </view>
+
+    <view class="card rest-card" wx:else>
+      <view class="section-title">今天是休息日</view>
+      <view class="subtitle">好好恢复，也可以查看完整周计划</view>
+      <button class="btn-ghost mt" bindtap="goPlanDetail">查看周计划</button>
+    </view>
+
+    <view class="stats-row">
+      <view class="stat-box">
+        <view class="stat-num">{{totalCheckins}}</view>
+        <view class="muted">累计打卡</view>
+      </view>
+      <view class="stat-box">
+        <view class="stat-num">{{longestStreak}}</view>
+        <view class="muted">最长连续</view>
+      </view>
+      <view class="stat-box">
+        <view class="stat-num">{{plan.dayNames.length}}</view>
+        <view class="muted">每周训练日</view>
+      </view>
+    </view>
+  </block>
+
+  <view class="card empty" wx:else>
+    <view class="empty-title">还没有训练计划</view>
+    <view class="subtitle">填写个人信息，生成一份专属周计划</view>
+    <button class="btn mt" bindtap="goOnboarding">开始定制</button>
+  </view>
+</view>

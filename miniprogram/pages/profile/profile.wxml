@@ -1,0 +1,99 @@
+<view class="me-page">
+  <!-- 头部：身份 + 数据概览 -->
+  <view class="me-hero">
+    <view class="hero-glow"></view>
+    <view class="me-user">
+      <view class="me-avatar">{{avatarText}}</view>
+      <view class="me-user-body">
+        <view class="me-name">{{userName || '练档手册 用户'}}</view>
+        <view class="me-sync">
+          <view class="sync-dot {{syncOk ? '' : 'warn'}}"></view>
+          <text>{{syncText}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="stat-card">
+      <view class="stat">
+        <view class="stat-num">{{planCount}}</view>
+        <view class="stat-label">训练计划</view>
+      </view>
+      <view class="stat-sep"></view>
+      <view class="stat">
+        <view class="stat-num">{{checkinCount}}</view>
+        <view class="stat-label">打卡次数</view>
+      </view>
+      <view class="stat-sep"></view>
+      <view class="stat">
+        <view class="stat-num">{{exerciseCount}}</view>
+        <view class="stat-label">动作库</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="me-cards">
+    <!-- 身体数据 -->
+    <view class="card">
+      <view class="card-head">
+        <view class="card-title">身体数据</view>
+        <view class="edit-link" bindtap="goOnboarding">编辑</view>
+      </view>
+
+      <block wx:if="{{profile}}">
+        <view class="bmi-row">
+          <view class="bmi-value">{{bmiText}}</view>
+          <view class="bmi-meta">
+            <view class="bmi-tag {{bmiWarn ? 'warn' : ''}}">{{bmiLevel || '待完善'}}</view>
+            <view class="bmi-hint">{{bmiHint}}</view>
+          </view>
+        </view>
+        <view class="info-row">
+          <text class="info-label">性别 / 年龄</text>
+          <text>{{genderText}} · {{profile.age}} 岁</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">身高 / 体重</text>
+          <text>{{profile.height}} cm · {{profile.weight}} kg</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">训练目标</text>
+          <text>{{goalText || '未设置'}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">器械条件</text>
+          <text>{{equipText || '未设置'}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">体能等级</text>
+          <text>{{levelText || '新手'}}</text>
+        </view>
+      </block>
+
+      <view wx:else class="empty-block">
+        <view class="empty-text">还没有填写个人信息，填写后才能生成训练计划</view>
+        <view class="btn-ghost" bindtap="goOnboarding">去填写信息</view>
+      </view>
+    </view>
+
+    <!-- 账号与设置 -->
+    <view class="card">
+      <view class="card-head">
+        <view class="card-title">账号与设置</view>
+      </view>
+      <view class="menu-row" bindtap="goOnboarding">
+        <text>重新定制计划</text>
+        <text class="chev">›</text>
+      </view>
+      <view class="menu-row" bindtap="onLogout">
+        <text>退出登录</text>
+        <text class="chev">›</text>
+      </view>
+    </view>
+
+    <!-- 危险操作 -->
+    <view class="danger-zone">
+      <view class="danger-link" bindtap="onClear">清空所有数据</view>
+      <view class="danger-hint">清空后无法恢复，请谨慎操作</view>
+    </view>
+  </view>
+</view>

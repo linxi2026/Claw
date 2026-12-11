@@ -1,0 +1,38 @@
+.top-row { padding: 8rpx 4rpx 24rpx; }
+
+.mini-btn {
+  background: var(--green);
+  color: #fff;
+  font-size: 24rpx;
+  padding: 12rpx 24rpx;
+  border-radius: 999rpx;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.plan-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  margin-bottom: 8rpx;
+}
+
+.day-tags { margin-top: 18rpx; }
+
+.actions {
+  display: flex;
+  border-top: 1rpx solid var(--line);
+  margin-top: 20rpx;
+  padding-top: 16rpx;
+}
+
+.action-btn {
+  flex: 1;
+  background: transparent;
+  color: var(--green);
+  font-size: 26rpx;
+  padding: 10rpx 0;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.action-btn.danger { color: #d9534f; }

@@ -1,0 +1,210 @@
+<view class="form-page">
+  <view class="form-body">
+    <view class="form-head">
+      <view class="form-head-title">填写你的信息</view>
+      <view class="form-head-sub">用于生成适合你的训练计划，登录后自动云端同步</view>
+    </view>
+
+    <!-- 1. 基本信息 -->
+    <view class="section">
+      <view class="section-head">
+        <view class="step-dot">1</view>
+        <view class="section-title">基本信息</view>
+      </view>
+
+      <view class="field-label">性别</view>
+      <view class="segmented">
+        <view
+          wx:for="{{genders}}"
+          wx:key="value"
+          class="seg-item {{form.gender === item.value ? 'on' : ''}}"
+          data-field="gender"
+          data-value="{{item.value}}"
+          bindtap="onSingle"
+        >{{item.label}}</view>
+      </view>
+
+      <view class="field-label">年龄</view>
+      <view class="input-shell {{focusField === 'age' ? 'focus' : ''}}">
+        <input
+          class="input"
+          type="number"
+          placeholder="例如 28"
+          placeholder-class="input-placeholder"
+          value="{{form.age}}"
+          data-field="age"
+          bindinput="onInput"
+          bindfocus="onFocus"
+          bindblur="onBlur"
+        />
+        <view class="unit">岁</view>
+      </view>
+
+      <view class="two-col">
+        <view class="col">
+          <view class="field-label">身高</view>
+          <view class="input-shell {{focusField === 'height' ? 'focus' : ''}}">
+            <input
+              class="input"
+              type="number"
+              placeholder="170"
+              placeholder-class="input-placeholder"
+              value="{{form.height}}"
+              data-field="height"
+              bindinput="onInput"
+              bindfocus="onFocus"
+              bindblur="onBlur"
+            />
+            <view class="unit">cm</view>
+          </view>
+        </view>
+        <view class="col">
+          <view class="field-label">体重</view>
+          <view class="input-shell {{focusField === 'weight' ? 'focus' : ''}}">
+            <input
+              class="input"
+              type="number"
+              placeholder="65"
+              placeholder-class="input-placeholder"
+              value="{{form.weight}}"
+              data-field="weight"
+              bindinput="onInput"
+              bindfocus="onFocus"
+              bindblur="onBlur"
+            />
+            <view class="unit">kg</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 2. 训练目标 -->
+    <view class="section">
+      <view class="section-head">
+        <view class="step-dot">2</view>
+        <view class="section-title">训练目标</view>
+        <view class="section-note">可多选</view>
+      </view>
+
+      <view class="chips">
+        <view
+          wx:for="{{goalOptions}}"
+          wx:key="value"
+          class="chip {{item.checked ? 'on' : ''}}"
+          data-field="goals"
+          data-value="{{item.value}}"
+          bindtap="onMulti"
+        >{{item.label}}</view>
+      </view>
+
+      <view class="field-label">可用器械</view>
+      <view class="chips">
+        <view
+          wx:for="{{equipments}}"
+          wx:key="value"
+          class="chip {{form.equipment === item.value ? 'on' : ''}}"
+          data-field="equipment"
+          data-value="{{item.value}}"
+          bindtap="onSingle"
+        >{{item.label}}</view>
+      </view>
+    </view>
+
+    <!-- 3. 训练安排 -->
+    <view class="section">
+      <view class="section-head">
+        <view class="step-dot">3</view>
+        <view class="section-title">训练安排</view>
+      </view>
+
+      <view class="field-label">每周训练天数</view>
+      <view class="chips">
+        <view
+          wx:for="{{frequencies}}"
+          wx:key="value"
+          class="chip {{form.frequency === item.value ? 'on' : ''}}"
+          data-field="frequency"
+          data-value="{{item.value}}"
+          bindtap="onSingle"
+        >{{item.label}}</view>
+      </view>
+
+      <view class="field-label">指定训练日 <text class="field-note">可多选，不选按天数自动排布</text></view>
+      <view class="chips">
+        <view
+          wx:for="{{dayOptions}}"
+          wx:key="value"
+          class="chip {{item.checked ? 'on' : ''}}"
+          data-field="trainingDays"
+          data-value="{{item.value}}"
+          bindtap="onMulti"
+        >{{item.label}}</view>
+      </view>
+      <view class="tip-box">
+        <block wx:if="{{form.trainingDays.length}}">已选 {{form.trainingDays.length}} 天，将严格按所选日期排布</block>
+        <block wx:else>默认排布：{{frequencyHint}}</block>
+      </view>
+
+      <view class="field-label">单次时长</view>
+      <view class="chips">
+        <view
+          wx:for="{{durations}}"
+          wx:key="value"
+          class="chip {{form.duration === item.value ? 'on' : ''}}"
+          data-field="duration"
+          data-value="{{item.value}}"
+          bindtap="onSingle"
+        >{{item.label}}</view>
+      </view>
+    </view>
+
+    <!-- 4. 训练偏好 -->
+    <view class="section">
+      <view class="section-head">
+        <view class="step-dot">4</view>
+        <view class="section-title">训练偏好</view>
+      </view>
+
+      <view class="field-label">重点部位 <text class="field-note">可多选，不选则全身均衡</text></view>
+      <view class="chips">
+        <view
+          wx:for="{{focusOptions}}"
+          wx:key="value"
+          class="chip {{item.checked ? 'on' : ''}}"
+          data-field="focusAreas"
+          data-value="{{item.value}}"
+          bindtap="onMulti"
+        >{{item.label}}</view>
+      </view>
+
+      <view class="field-label">体能等级</view>
+      <view class="chips">
+        <view
+          wx:for="{{levels}}"
+          wx:key="value"
+          class="chip {{form.level === item.value ? 'on' : ''}}"
+          data-field="level"
+          data-value="{{item.value}}"
+          bindtap="onSingle"
+        >{{item.label}}</view>
+      </view>
+
+      <view class="field-label">伤病限制 <text class="field-note">可多选</text></view>
+      <view class="chips">
+        <view
+          wx:for="{{injuryOptions}}"
+          wx:key="value"
+          class="chip {{item.checked ? 'on' : ''}}"
+          data-field="injuries"
+          data-value="{{item.value}}"
+          bindtap="onMulti"
+        >{{item.label}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 吸底提交 -->
+  <view class="bottom-bar">
+    <button class="btn-primary" bindtap="onGenerate">生成我的训练计划</button>
+  </view>
+</view>

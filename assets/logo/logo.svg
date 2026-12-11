@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="练档手册 logo">
+  <title>练档手册</title>
+  <desc>绿色圆角方块，内含白色哑铃：两条竖向圆角杠铃片由一根横向握杆连接。</desc>
+  <rect x="0" y="0" width="512" height="512" rx="126" ry="126" fill="#1E9E6A"/>
+  <rect x="89" y="119" width="63" height="274" rx="31.5" ry="31.5" fill="#FFFFFF"/>
+  <rect x="361" y="119" width="63" height="274" rx="31.5" ry="31.5" fill="#FFFFFF"/>
+  <rect x="109" y="236" width="290" height="40" rx="20" ry="20" fill="#FFFFFF"/>
+</svg>

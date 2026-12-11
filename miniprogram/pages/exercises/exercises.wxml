@@ -1,0 +1,34 @@
+<view class="page">
+  <view class="search-bar">
+    <input class="search-input" placeholder="搜索动作名称或目标肌肉" placeholder-class="search-placeholder" value="{{keyword}}" bindinput="onSearch" />
+  </view>
+
+  <view class="filter-pills">
+    <view class="pill {{part === item.value ? 'on' : ''}}" wx:for="{{bodyParts}}" wx:key="value" data-value="{{item.value}}" bindtap="onPart">{{item.label}}</view>
+  </view>
+
+  <view class="muted count-text">共 {{matchedCount}} 个动作，当前显示 {{visibleItems.length}} 个</view>
+
+  <view class="card ex-card" wx:for="{{visibleItems}}" wx:key="id" data-id="{{item.id}}" bindtap="onToggle">
+    <view class="between">
+      <view class="ex-name">{{item.nameZh}}</view>
+      <view class="tag tag-ghost">{{item.bodyPartZh}}</view>
+    </view>
+    <view class="subtitle">{{item.equipmentZh}} · 目标 {{item.targetZh}}</view>
+    <view class="ex-detail" wx:if="{{item.expanded}}">
+      <view class="divider"></view>
+      <view class="detail-title">动作说明</view>
+      <view class="detail-text">{{item.instructions || '暂无说明'}}</view>
+      <block wx:if="{{item.steps.length}}">
+        <view class="detail-title steps-title">步骤</view>
+        <view class="detail-text" wx:for="{{item.steps}}" wx:for-item="step" wx:key="*this">{{index + 1}}. {{step}}</view>
+      </block>
+    </view>
+  </view>
+
+  <button class="btn-ghost mt" wx:if="{{visibleItems.length < matchedCount}}" bindtap="onMore">加载更多</button>
+  <view class="card empty" wx:if="{{!matchedCount}}">
+    <view class="empty-title">没有找到动作</view>
+    <view class="subtitle">换个关键词或部位再试试</view>
+  </view>
+</view>

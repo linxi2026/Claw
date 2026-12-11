@@ -1,0 +1,135 @@
+page {
+  --green: #1e9e6a;
+  --green-light: #e8f6ef;
+  --ink: #1c2b26;
+  --muted: #8a9490;
+  --line: #e8eeeb;
+  --card: #ffffff;
+  background: #f5f7f6;
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 28rpx;
+}
+
+.page {
+  padding: 24rpx 28rpx 60rpx;
+  box-sizing: border-box;
+}
+
+.card {
+  background: var(--card);
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 6rpx 24rpx rgba(24, 60, 46, 0.05);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+}
+
+.between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.title {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.subtitle {
+  font-size: 24rpx;
+  color: var(--muted);
+  margin-top: 8rpx;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 24rpx;
+}
+
+.tag {
+  display: inline-block;
+  padding: 6rpx 16rpx;
+  border-radius: 999rpx;
+  background: var(--green-light);
+  color: var(--green);
+  font-size: 22rpx;
+  margin-right: 12rpx;
+  margin-bottom: 12rpx;
+}
+
+.tag-ghost {
+  background: #f3f5f4;
+  color: #66736e;
+}
+
+.btn {
+  background: var(--green);
+  color: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx 0;
+  text-align: center;
+  font-size: 30rpx;
+  font-weight: 600;
+  width: 100%;
+  border: none;
+}
+
+.btn.mt { margin-top: 24rpx; }
+
+.btn-ghost {
+  background: #fff;
+  color: var(--green);
+  border: 2rpx solid var(--green);
+  border-radius: 16rpx;
+  padding: 20rpx 0;
+  text-align: center;
+  font-size: 28rpx;
+  width: 100%;
+}
+
+.btn-danger {
+  background: #fff;
+  color: #d9534f;
+  border: 2rpx solid #f0c7c5;
+  border-radius: 16rpx;
+  padding: 20rpx 0;
+  text-align: center;
+  font-size: 28rpx;
+  width: 100%;
+}
+
+button::after { border: none; }
+
+.empty {
+  text-align: center;
+  padding: 80rpx 40rpx;
+  color: var(--muted);
+}
+
+.empty-title {
+  font-size: 30rpx;
+  color: var(--ink);
+  margin-bottom: 16rpx;
+}
+
+.divider {
+  height: 1rpx;
+  background: var(--line);
+  margin: 24rpx 0;
+}
+
+/* 输入框统一基线：小程序 input 没有固有行高，显式声明避免真机上文字偏移/高度塌陷 */
+input {
+  color: var(--ink);
+  font-size: 28rpx;
+}
+
+.input-placeholder {
+  color: var(--muted);
+}

@@ -1,0 +1,64 @@
+<view class="login-page">
+  <view class="blob blob-a"></view>
+  <view class="blob blob-b"></view>
+
+  <!-- 品牌区 -->
+  <view class="brand">
+    <view class="logo">
+      <view class="logo-plate"></view>
+      <view class="logo-bar"></view>
+      <view class="logo-plate"></view>
+    </view>
+    <view class="brand-name">练档手册</view>
+    <view class="brand-slogan">定制你的专属训练计划</view>
+  </view>
+
+  <!-- 正在检查登录态 -->
+  <view class="login-card" wx:if="{{checking}}">
+    <view class="checking-text">正在检查登录状态…</view>
+  </view>
+
+  <!-- 未登录 · 微信登录（默认入口） -->
+  <view class="login-card" wx:elif="{{!logged && mode === 'wechat'}}">
+    <view class="btn-wechat {{wechatLoading ? 'disabled' : ''}}" bindtap="onWechatLogin">
+      <view class="spinner" wx:if="{{wechatLoading}}"></view>
+      <text>{{wechatLoading ? '正在登录…' : '微信一键登录'}}</text>
+    </view>
+
+    <view class="error-text" wx:if="{{error}}">{{error}}</view>
+
+    <view class="or-row">或</view>
+
+    <view class="btn-email" bindtap="switchToEmail">邮箱验证码登录</view>
+
+    <view class="form-hint">未注册的邮箱将自动创建账号，无需设置密码</view>
+  </view>
+
+  <!-- 未登录 · 邮箱验证码登录 -->
+  <view class="login-card" wx:elif="{{!logged && mode === 'email'}}">
+    <login-panel bind:signedin="onSignedIn" />
+    <view class="back-row" bindtap="switchToWechat">← 返回微信登录</view>
+  </view>
+
+  <!-- 已登录：等待进入 -->
+  <view class="login-card" wx:else>
+    <view class="logged-row">
+      <view class="logged-icon">✓</view>
+      <view class="logged-body">
+        <view class="logged-title">账号已登录</view>
+        <view class="logged-sub">{{userText || '已登录用户'}}</view>
+      </view>
+    </view>
+    <view class="btn-primary" bindtap="goHome">{{syncing ? '正在同步数据…' : '进入小程序'}}</view>
+  </view>
+
+  <!-- 协议与信任信息 -->
+  <view class="agreement">
+    <view class="agreement-text">登录即表示同意《用户协议》和《隐私政策》</view>
+    <view class="trust-row">
+      <text>训练数据云端同步</text>
+      <text class="trust-sep">·</text>
+      <text>换设备可恢复</text>
+    </view>
+  </view>
+</view>

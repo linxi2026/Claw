@@ -1,0 +1,49 @@
+<view class="page" wx:if="{{plan}}">
+  <view class="card">
+    <view class="title">{{plan.name}}</view>
+    <view class="subtitle">每周 {{plan.dayNames.length}} 练 · 休息日 {{restText}} · BMI {{plan.bmi || '--'}}</view>
+    <view class="tags">
+      <view class="tag" wx:for="{{goalLabels}}" wx:key="*this">{{item}}</view>
+    </view>
+    <view class="divider"></view>
+    <view class="muted">个人信息：{{profileText}}</view>
+  </view>
+
+  <view class="card day-card" wx:for="{{days}}" wx:key="key">
+    <view class="between">
+      <view class="day-title">{{item.name}}</view>
+      <view wx:if="{{item.rest}}" class="tag tag-ghost">休息</view>
+      <view wx:else class="tag">{{item.items.length}} 个动作 · {{item.stretches.length}} 个拉伸</view>
+    </view>
+    <block wx:if="{{!item.rest}}">
+      <view class="exercise-row" wx:for="{{item.items}}" wx:key="index">
+        <view class="index-num">{{index + 1}}</view>
+        <view class="exercise-info">
+          <view class="exercise-name">{{item.name}}</view>
+          <view class="muted">{{item.sets}} 组 × {{item.reps}} 次 · 休息 {{item.restSeconds}} 秒</view>
+        </view>
+      </view>
+
+      <!-- 训练后拉伸环节：按当天训练部位配的放松动作 -->
+      <view class="stretch-block" wx:if="{{item.stretches.length}}">
+        <view class="stretch-head">
+          <view class="stretch-title">训练后拉伸</view>
+          <view class="tag tag-ghost">{{item.stretches.length}} 个 · 约 {{item.stretchTotal}} 分钟</view>
+        </view>
+        <view class="stretch-row" wx:for="{{item.stretches}}" wx:for-item="s" wx:key="index">
+          <view class="stretch-dot"></view>
+          <view class="stretch-name">{{s.name}}</view>
+          <view class="stretch-time">{{s.seconds}} 秒</view>
+        </view>
+      </view>
+    </block>
+    <view wx:else class="subtitle rest-text">恢复日，建议散步或拉伸</view>
+  </view>
+
+  <button class="btn mt" wx:if="{{active}}" bindtap="goWorkout">开始今日训练</button>
+</view>
+
+<view class="card empty" wx:else>
+  <view class="empty-title">计划不存在</view>
+  <button class="btn-ghost mt" bindtap="goBack">返回</button>
+</view>

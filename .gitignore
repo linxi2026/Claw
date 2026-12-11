@@ -1,0 +1,48 @@
+# ---- 依赖 ----
+# miniprogram_npm/ 是构建产物，需要提交；node_modules 一律不入库
+node_modules/
+*/node_modules/
+**/node_modules/
+
+# ---- 微信开发者工具本地私有配置 ----
+# 含本地路径、个人编译设置，不应共享
+project.private.config.json
+.wechatide/
+
+# ---- 平台注入的隐私声明文件 ----
+# 文件名形如 .wbapp_<appId>.privacy.json，appId 直接暴露在文件名里；
+# 内容只是隐私用途声明，不含密钥。保留在本地让平台继续识别，但不进版本库。
+.wbapp_*.privacy.json
+
+# ---- 构建与临时产物 ----
+dist/
+build/
+*.min.js.map
+*.log
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.cache/
+.temp/
+tmp/
+
+# ---- 编辑器 / 系统 ----
+.idea/
+.vscode/
+.history/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- Python 工具脚本产生的缓存（tools/ 下有 .py）----
+__pycache__/
+*.py[cod]
+
+# ---- 敏感配置 ----
+# 如果需要放本地密钥，请用 .env 或 project.private.config.json，不要提交
+.env
+.env.local
+*.pem
+*.key

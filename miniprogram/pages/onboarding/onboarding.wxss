@@ -1,0 +1,246 @@
+/* 个人信息表单页：四步卡片 + 吸底提交 */
+.form-page {
+  min-height: 100vh;
+  background: #f5f7f6;
+  padding-bottom: 220rpx; /* 给吸底按钮留位置 */
+  box-sizing: border-box;
+}
+
+.form-body {
+  padding: 20rpx 28rpx 20rpx;
+}
+
+/* ---------- 页头 ---------- */
+.form-head {
+  padding: 12rpx 8rpx 32rpx;
+}
+
+.form-head-title {
+  font-size: 44rpx;
+  font-weight: 700;
+  letter-spacing: -0.8rpx;
+  color: var(--ink);
+}
+
+.form-head-sub {
+  margin-top: 14rpx;
+  font-size: 25rpx;
+  color: #87948f;
+  line-height: 1.65;
+}
+
+/* ---------- 卡片 ---------- */
+.section {
+  background: #fff;
+  border-radius: 36rpx;
+  padding: 32rpx 32rpx 36rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 8rpx 32rpx rgba(24, 60, 46, 0.045);
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  margin-bottom: 28rpx;
+}
+
+.step-dot {
+  width: 42rpx;
+  height: 42rpx;
+  margin-right: 18rpx;
+  border-radius: 14rpx;
+  background: var(--green-light);
+  color: #168257;
+  font-size: 22rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.section-note {
+  margin-left: 12rpx;
+  font-size: 21rpx;
+  color: #a6b1ac;
+}
+
+/* ---------- 字段标签 ---------- */
+.field-label {
+  font-size: 25rpx;
+  color: #5c6a64;
+  margin: 28rpx 0 18rpx;
+}
+
+.field-label:first-of-type {
+  margin-top: 0;
+}
+
+.field-note {
+  font-size: 21rpx;
+  color: #adb8b3;
+  margin-left: 8rpx;
+}
+
+/* ---------- 分段控件 ---------- */
+.segmented {
+  display: flex;
+  background: #f4f7f5;
+  border-radius: 24rpx;
+  padding: 6rpx;
+}
+
+.seg-item {
+  flex: 1;
+  height: 72rpx;
+  line-height: 72rpx;
+  text-align: center;
+  font-size: 27rpx;
+  color: #6d7a74;
+  border-radius: 20rpx;
+  font-weight: 500;
+}
+
+.seg-item:first-child {
+  margin-right: 6rpx;
+}
+
+.seg-item.on {
+  background: #fff;
+  color: #168257;
+  font-weight: 600;
+  box-shadow: 0 4rpx 12rpx rgba(24, 60, 46, 0.09);
+}
+
+/* ---------- 输入框：固定 92rpx 高，等高行高，上下 padding 归零 ---------- */
+.input-shell {
+  display: flex;
+  align-items: center;
+  height: 92rpx;
+  background: #f7f9f8;
+  border: 3rpx solid transparent;
+  border-radius: 24rpx;
+  padding: 0 24rpx;
+  box-sizing: border-box;
+}
+
+.input-shell.focus {
+  background: #fff;
+  border-color: #b6ddc9;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 86rpx;
+  line-height: 86rpx;
+  padding: 0;
+  margin: 0;
+  font-size: 28rpx;
+  color: var(--ink);
+  background: transparent;
+  box-sizing: border-box;
+}
+
+.input-placeholder {
+  color: #a9b4af;
+}
+
+.unit {
+  flex-shrink: 0;
+  margin-left: 16rpx;
+  padding-left: 16rpx;
+  border-left: 1rpx solid #e4eae7;
+  font-size: 24rpx;
+  color: #96a29c;
+  line-height: 1.2;
+}
+
+/* ---------- 双列 ---------- */
+.two-col {
+  display: flex;
+  margin: 0 -8rpx;
+}
+
+.two-col .col {
+  flex: 1;
+  padding: 0 8rpx;
+  min-width: 0;
+}
+
+/* ---------- chips ---------- */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: -16rpx;
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 68rpx;
+  padding: 0 28rpx;
+  margin: 0 16rpx 16rpx 0;
+  border-radius: 20rpx;
+  background: #f4f7f5;
+  color: #63716b;
+  font-size: 26rpx;
+  font-weight: 500;
+  border: 3rpx solid transparent;
+  box-sizing: border-box;
+}
+
+.chip.on {
+  background: var(--green-light);
+  color: #168257;
+  border-color: #b7e2cd;
+  font-weight: 600;
+}
+
+/* ---------- 提示条 ---------- */
+.tip-box {
+  margin-top: 8rpx;
+  background: #f2f8f5;
+  border-radius: 22rpx;
+  padding: 22rpx 26rpx;
+  font-size: 23rpx;
+  color: #5c8071;
+  line-height: 1.6;
+}
+
+/* ---------- 吸底按钮 ---------- */
+.bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 24rpx 28rpx calc(28rpx + env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, rgba(245, 247, 246, 0) 0%, #ffffff 34%);
+  z-index: 12;
+  box-sizing: border-box;
+}
+
+.btn-primary {
+  width: 100%;
+  height: 100rpx;
+  line-height: 100rpx;
+  border-radius: 30rpx;
+  background: linear-gradient(135deg, #24ab75, #1e9e6a);
+  color: #fff;
+  font-size: 32rpx;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: 0 20rpx 48rpx rgba(30, 158, 106, 0.28);
+  padding: 0;
+}
+
+.btn-primary::after {
+  border: none;
+}
