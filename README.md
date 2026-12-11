@@ -242,8 +242,9 @@ const cloud = createMiniProgramWorkBuddyCloud({
 | `miniprogram/utils/cloud.js` 的 `publishableKey` | 替换为 `wbpk_***...***` 占位 |
 | `miniprogram/.wbapp_<appId>.privacy.json` | 文件名本身含 appId，已加入 `.gitignore` 不纳入版本库（文件保留在本地，平台仍能识别） |
 | `project.config.json` 的 `appid` | 使用微信官方占位值 `touristappid` |
+| WorkBuddy npm 构建产物中用于跳转的腾讯微信 AppID | 使用 `********` 占位 |
 
-> 若你 fork 后要发布自己的版本，只需处理上述 3 处；业务代码里没有任何硬编码的 AppID、secret 或 access token。
+当前登录页使用 `wx.login` 或邮箱验证码。仓库内的 SDK 构建产物会拦住单独的 WorkBuddy 小程序跳转授权。需要该授权能力时，可以在本地重新构建 npm，使用官方 SDK 产物。
 
 ### 数据表结构
 
